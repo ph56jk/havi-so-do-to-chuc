@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ tổ chức HAVI 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1417);--ink:light-dark(#14181b,#e9eef1);--mut:light-dark(#5b6770,#9fb0bb);
+--panel:light-dark(#f3f5f6,#172026);--card:light-dark(#ffffff,#1d272e);--line:light-dark(#b9c4ca,#3d4b54);
+--red:light-dark(#d9140e,#ff5a4c);--redbg:light-dark(#fdeceb,#3a1a18);--blue:light-dark(#2c6a8a,#62aed4);--bluebg:light-dark(#e6f0f5,#16303d);
+--grey:light-dark(#8aa0ab,#6f8792)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Be Vietnam Pro",Inter,"Segoe UI",Arial,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;max-width:27ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:8px}
+h3{font-size:17px;line-height:1.25}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:5px 12px;border-radius:3px;margin-bottom:16px}
+.lead{color:var(--mut);max-width:70ch;margin-top:14px}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:26px;height:16px;border:2px solid var(--ink);border-radius:3px}
+.key i.d{border-style:dashed;border-color:var(--grey)}
+.key i.r{background:var(--red);border-color:var(--red)}
+.key i.b{background:var(--blue);border-color:var(--blue)}
+.scroll{overflow-x:auto}
+
+/* cây tổ chức */
+.chart{margin-top:28px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:10px 12px}
+.box.d{border-style:dashed;border-color:var(--grey)}
+.box small,.sm{display:block;font-size:13px;color:var(--mut);line-height:1.4}
+.ceo{max-width:420px;margin:0 auto;text-align:center;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:14px 18px}
+.ceo h3{font-size:22px}.ceo small{color:inherit;opacity:.8}
+.stem{width:2px;height:22px;background:var(--line);margin:0 auto}
+.kids{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2.1fr) minmax(0,7fr);list-style:none;margin:0;padding:0}
+.kids>li{position:relative;padding:22px 8px 0}
+.kids>li::before,.kids>li::after{content:"";position:absolute;top:0;width:50%;height:22px;border-top:2px solid var(--line)}
+.kids>li::before{right:50%}
+.kids>li::after{left:50%;border-left:2px solid var(--line)}
+.kids>li:first-child::before,.kids>li:last-child::after{border-top:0}
+.kids>li:last-child::before{border-right:2px solid var(--line)}
+.kids>li:first-child::after{border-radius:6px 0 0 0}
+.kids>li:last-child::before{border-radius:0 6px 0 0}
+
+.blk{border-radius:8px;overflow:hidden;background:var(--panel);height:100%}
+.blk>header{color:#fff;padding:12px 14px}
+.blk>header h3{font-size:19px}
+.blk>header small{display:block;font-size:13px;opacity:.92;line-height:1.4;margin-top:3px}
+.blk.s>header{background:var(--blue)}
+.blk.k>header{background:var(--red)}
+.blk .in{padding:12px;display:grid;gap:12px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.box b{display:block;font-weight:600;line-height:1.3}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:20px;margin-top:5px;background:var(--bluebg);color:var(--blue)}
+.pill.no{background:transparent;color:var(--mut);border:1px dashed var(--grey)}
+.pill.r{background:var(--redbg);color:var(--red)}
+.s .box{border-color:var(--blue)}.s .box.d{border-color:var(--grey)}
+.k .box{border-color:var(--red)}.k .box.d{border-color:var(--grey)}
+.arm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.arm .box{border-width:0;border-left:5px solid var(--red)}
+.arm .box.o{border-left-color:var(--grey)}
+.arm b{font-size:15px}
+.big{font-family:"Be Vietnam Pro",Inter,sans-serif;font-weight:700;font-size:22px;line-height:1.1;display:block;margin:2px 0}
+.cl ul{margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.35}
+.cl li{padding:4px 0;border-top:1px solid var(--line)}
+.cl li.d{color:var(--mut);border-top-style:dashed}
+.rs{height:100%;display:flex;flex-direction:column;gap:6px}
+
+
+/* dự án */
+.proj{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.proj h3{font-size:19px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.flow .box{flex:1 1 120px;border-color:var(--red);text-align:center}
+.flow .box.l{flex:1.4 1 170px;background:var(--red);color:#fff}
+.flow .box.l small{color:#fff;opacity:.9}
+.ar{align-self:center;color:var(--mut);font-size:20px;line-height:1}
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:4px}
+.stg div{padding:10px 12px 12px;border-top:6px solid;font-size:14px;line-height:1.4;background:var(--panel)}
+.stg div+div{border-left:2px solid var(--bg)}
+.stg b{display:block;font-size:15px}
+
+/* phần dưới */
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.lad{display:grid;gap:6px;margin-top:6px}
+.lad .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lad .row div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:13px;line-height:1.35}
+.lad .row div b{display:block;font-size:16px}
+.lad .br{border-radius:5px;padding:10px 12px;color:#fff;font-size:14px;line-height:1.4}
+.lad .br b{font-size:16px}
+.lad .m{background:var(--red)}.lad .e{background:var(--blue)}
+.lad .co{border:2px solid var(--ink);border-radius:5px;padding:8px 12px;font-size:14px;text-align:center}
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px;margin-top:14px;padding:0;list-style:none}
+.open li{border-top:2px solid var(--ink);padding-top:8px}
+.open li b{display:block}
+.open li.me{border-top-color:var(--red)}
+.src{font-size:13px;color:var(--mut);margin-top:22px;max-width:100ch}
+
+.cl.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px) and (min-width:981px){.cl.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cl.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){
+ .kids{display:block;margin-left:10px;border-left:2px solid var(--line)}
+ .kids>li{padding:14px 0 0 16px}
+ .kids>li::before{left:0;top:0;width:16px;height:30px;border:0;border-bottom:2px solid var(--line);border-radius:0}
+ .kids>li::after{display:none}
+ .stem{margin:0 0 0 10px}
+ .ceo{margin:0}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .stg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stg div:nth-child(3){border-left:0}
+}
+@media(max-width:560px){.g2,.arm{grid-template-columns:minmax(0,1fr)}.lad .row{grid-template-columns:repeat(2,minmax(0,1fr))}.ar{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+@media print{.band{padding-block:18px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band" id="so-do">
+<div class="wrap">
+<span class="tag">HAVI Group · Sơ đồ tổ chức 2027</span>
+<h1>CEO giữ một khối hỗ trợ dùng chung, kinh doanh chia thành cụm, mỗi dự án là một công ty mini</h1>
+<p class="lead">Áp dụng từ 1/1/2027.</p>
+<div class="key">
+<span><i></i>Đã có người</span>
+<span><i class="d"></i>Đang tuyển hoặc chưa có người</span>
+<span><i class="r"></i>Kinh doanh, tạo lợi nhuận</span>
+<span><i class="b"></i>Hỗ trợ dùng chung</span>
+</div>
+
+<figure class="chart" role="img" aria-label="Sơ đồ tổ chức HAVI 2027: CEO quản lý khối hỗ trợ dùng chung, bộ phận nghiên cứu thị trường và khối kinh doanh gồm 4 cụm; mỗi dự án là một đội 3 đến 5 người." style="margin:28px 0 0">
+<div class="box ceo"><h3>CEO · Ban lãnh đạo</h3><small>Điều hành toàn tập đoàn</small></div>
+<div class="stem"></div>
+<ul class="kids">
+
+<li>
+<section class="blk s">
+<header><h3>Khối hỗ trợ dùng chung</h3><small>Phục vụ mọi cụm và mọi dự án kinh doanh.</small></header>
+<div class="in">
+<div>
+<div class="lbl">4 trưởng phòng cần có trong 2027</div>
+<div class="g2" style="margin-top:6px">
+<div class="box d"><b>Nhân sự</b><small>Gồm HCNS hiện có</small><span class="pill">Đang tuyển</span></div>
+<div class="box d"><b>Tài chính</b><small>Gồm Kế toán hiện có</small><span class="pill no">Chưa có</span></div>
+<div class="box d"><b>Đào tạo và Phát triển con người</b><small>Gồm Đào tạo hiện có</small><span class="pill no">Chưa có</span></div>
+<div class="box d"><b>Phát triển tổ chức</b><small>Vị trí mới</small><span class="pill no">Chưa có</span></div>
+</div>
+</div>
+<div>
+<div class="lbl">Các bộ phận chuyên môn</div>
+<div class="g2" style="margin-top:6px">
+<div class="box"><b>Công nghệ và AI</b><small>ERP, Second Brain, Agent</small></div>
+<div class="box"><b>Pháp lý</b></div>
+<div class="box"><b>Tài nguyên</b></div>
+<div class="box"><b>Fulfillment hạ tầng</b><small>Kho, đóng gói, vận chuyển</small></div>
+</div>
+</div>
+</div>
+</section>
+</li>
+
+<li>
+<div class="rs">
+<div class="box d"><b>Nghiên cứu thị trường</b><small>Bộ phận mới. Nghiên cứu ngách và dự án trước cho năm sau, mỗi dự án ra một hồ sơ chuẩn.</small></div>
+</div>
+</li>
+
+<li>
+<section class="blk k">
+<header><h3>Khối kinh doanh</h3><small>Các cụm và dự án bán hàng. Mỗi dự án tự chịu kết quả kinh doanh của mình.</small></header>
+<div class="in">
+<div class="arm">
+<div class="box o"><b>Mảng dự án hiện có</b><small>Gom lại thành 4–6 team.</small></div>
+<div class="box"><b>Mảng thương hiệu mới</b><small>Wedding và 3–5 thương hiệu khác. Mỗi dự án một thương hiệu.</small></div>
+</div>
+<div>
+<div class="lbl">4 cụm, do 4 Leader hiện tại xây từ 1/1/2027</div>
+<div class="g4 cl" style="margin-top:6px">
+<div class="box"><b>Cụm 1</b><small>Leader cụm</small><ul><li>Dự án đang chạy</li><li>1 dự án Ươm mầm mới</li><li class="d">Kèm 1 ứng viên Leader</li></ul></div>
+<div class="box"><b>Cụm 2</b><small>Leader cụm</small><ul><li>Dự án đang chạy</li><li>1 dự án Ươm mầm mới</li><li class="d">Kèm 1 ứng viên Leader</li></ul></div>
+<div class="box"><b>Cụm 3</b><small>Leader cụm</small><ul><li>Dự án đang chạy</li><li>1 dự án Ươm mầm mới</li><li class="d">Kèm 1 ứng viên Leader</li></ul></div>
+<div class="box"><b>Cụm 4</b><small>Leader cụm</small><ul><li>Dự án đang chạy</li><li>1 dự án Ươm mầm mới</li><li class="d">Kèm 1 ứng viên Leader</li></ul></div>
+
+</div>
+<p class="sm" style="margin-top:8px">Leader cụm kèm cặp ứng viên để có thêm Leader dự án mới.</p>
+</div>
+</div>
+</section>
+</li>
+</ul>
+
+<div class="proj">
+<h3>Bên trong mỗi dự án: một đội 3–5 người chạy đủ một vòng</h3>
+<div class="flow">
+<div class="box l"><b>Leader dự án</b><small>Chịu kết quả dự án</small></div>
+<span class="ar">→</span><div class="box"><b>R&amp;D</b><small>Tìm sản phẩm</small></div>
+<span class="ar">→</span><div class="box"><b>Designer</b><small>Thiết kế</small></div>
+<span class="ar">→</span><div class="box"><b>Marketing</b><small>Quảng cáo, nội dung</small></div>
+<span class="ar">→</span><div class="box"><b>CS</b><small>Chăm sóc khách</small></div>
+<span class="ar">→</span><div class="box"><b>Fulfillment</b><small>Xử lý đơn của dự án</small></div>
+</div>
+<p class="sm">Mỗi dự án có ngách và tệp khách rõ, kênh bán riêng, mục tiêu riêng. Một shop hay một sản phẩm chưa phải là dự án.</p>
+</div>
+</figure>
+</div>
+</section>
+
+</body>
+</html>
